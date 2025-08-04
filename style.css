@@ -1,0 +1,117 @@
+/* Importar tipografía */
+:root {
+    --font-family: 'Roboto', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(-45deg, #000000, #066514, #000000, #1d6c05);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #535353;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header img {
+    max-width: 500px;
+    border: 5px solid rgb(0, 0, 0);
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.825);
+    overflow: hidden;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.card-title {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.card-body {
+    position: relative;
+    z-index: 2;
+}
+
+/* Animación de Olas */
+.card-animated::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 300%;
+    height: 100px;
+    background: rgba(35, 166, 213, 0.1);
+    border-radius: 45%;
+    transform: rotate(-5deg) translateY(50px);
+    animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+    z-index: 1;
+}
+
+@keyframes wave {
+    0% { margin-left: 0; }
+    100% { margin-left: -1600px; }
+}
+
+/* Estilos de Botones con efecto "wave" */
+.btn-wave {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: bold;
+    border: none;
+}
+
+.btn-wave:after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.3);
+    top: 0;
+    left: 0;
+    transform: scale(0);
+    border-radius: 50%;
+    transition: transform 0.6s ease;
+}
+
+.btn-wave:hover:after {
+    transform: scale(2);
+}
+
+/* Modal Styles */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+}
+
+.modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+pre {
+    background-color: #282c34;
+    color: #abb2bf;
+    padding: 15px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
